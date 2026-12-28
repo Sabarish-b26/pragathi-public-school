@@ -18,6 +18,9 @@ Static single-page website for **Pragathi Public School** (Hongasandra, Bangalor
 ```text
 .
 ├── index.html          # Single-page markup, metadata, and Google Fonts links
+├── 404.html            # Branded standalone 404 fallback page
+├── robots.txt          # Crawler directives with sitemap placeholder
+├── .editorconfig       # Formatting defaults (UTF-8, LF, 2 spaces)
 ├── style.css           # Design tokens (:root), layouts, animations, and responsive breakpoints
 ├── script.js           # Mobile nav toggle, sticky shadow, active link spy, scroll reveal, smooth scroll
 ├── hero.jpg            # Active images referenced by index.html and style.css
