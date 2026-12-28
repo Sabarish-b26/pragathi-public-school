@@ -9,57 +9,71 @@ document.addEventListener('DOMContentLoaded', () => {
   const navLinks = document.getElementById('navLinks');
   const navPhone = document.getElementById('navPhone');
 
-  hamburger.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
-    navPhone.classList.toggle('open');
+  function setMenuState(isOpen, restoreFocus = false) {
+    if (!hamburger || !navLinks) return;
+    navLinks.classList.toggle('open', isOpen);
+    if (navPhone) navPhone.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     const spans = hamburger.querySelectorAll('span');
-    if (navLinks.classList.contains('open')) {
-      spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
-      spans[1].style.opacity = '0';
-      spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
-    } else {
-      spans[0].style.transform = '';
-      spans[1].style.opacity = '';
-      spans[2].style.transform = '';
+    if (spans.length >= 3) {
+      spans[0].style.transform = isOpen ? 'rotate(45deg) translate(5px, 5px)' : '';
+      spans[1].style.opacity = isOpen ? '0' : '';
+      spans[2].style.transform = isOpen ? 'rotate(-45deg) translate(5px, -5px)' : '';
     }
-  });
+    if (!isOpen && restoreFocus) {
+      hamburger.focus();
+    }
+  }
 
-  // Close mobile nav when a link is clicked
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      navPhone.classList.remove('open');
-      const spans = hamburger.querySelectorAll('span');
-      spans[0].style.transform = '';
-      spans[1].style.opacity = '';
-      spans[2].style.transform = '';
+  if (hamburger && navLinks) {
+    hamburger.setAttribute('aria-expanded', 'false');
+    hamburger.setAttribute('aria-controls', 'navLinks');
+    hamburger.addEventListener('click', () => {
+      setMenuState(!navLinks.classList.contains('open'));
     });
-  });
+
+    // Close mobile nav when a link is clicked
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => setMenuState(false));
+    });
+
+    // Close mobile nav on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+        setMenuState(false, true);
+      }
+    });
+  }
 
   // --- Sticky Navbar shadow on scroll ---
   const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 30) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-  }, { passive: true });
+  if (navbar) {
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 30);
+    }, { passive: true });
+  }
 
   // --- Active nav link highlighting ---
   const sections = document.querySelectorAll('section[id]');
-  const navAnchors = navLinks.querySelectorAll('a');
+  const navAnchors = navLinks ? navLinks.querySelectorAll('a') : [];
 
   function updateActiveLink() {
+    if (!navLinks || !navAnchors.length) return;
     const scrollPos = window.scrollY + 120;
     sections.forEach(section => {
       const top = section.offsetTop;
       const height = section.offsetHeight;
       const id = section.getAttribute('id');
       if (scrollPos >= top && scrollPos < top + height) {
-        navAnchors.forEach(a => a.classList.remove('active'));
+        navAnchors.forEach(a => {
+          a.classList.remove('active');
+          a.removeAttribute('aria-current');
+        });
         const match = navLinks.querySelector(`a[href="#${id}"]`);
-        if (match) match.classList.add('active');
+        if (match) {
+          match.classList.add('active');
+          match.setAttribute('aria-current', 'location');
+        }
       }
     });
   }
