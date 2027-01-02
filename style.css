@@ -141,7 +141,7 @@ p { color: var(--text-body); }
 .hero-bg {
   position: absolute; inset: 0; z-index: 0;
   background-size: cover; background-position: center;
-  background-image: url('hero.jpg');
+  background-image: url('assets/images/hero.jpg');
 }
 .hero-bg::after {
   content: ''; position: absolute; inset: 0;
