@@ -23,20 +23,14 @@ Static single-page website for **Pragathi Public School** (Hongasandra, Bangalor
 ├── .editorconfig       # Formatting defaults (UTF-8, LF, 2 spaces)
 ├── style.css           # Design tokens (:root), layouts, animations, and responsive breakpoints
 ├── script.js           # Mobile nav toggle, sticky shadow, active link spy, scroll reveal, smooth scroll
-├── hero.jpg            # Active images referenced by index.html and style.css
-├── assembly.jpg
-├── classroom.jpg
-├── computer-lab.jpg
-├── cultural-event.jpg
-├── sports.jpg
 ├── reference.jpeg      # Unused design reference image
 ├── assets/
-│   └── images/         # Backup copies of the 6 campus images
+│   └── images/         # Consolidated active campus photos (6 .jpg files)
 ├── package.json        # Dev dependency only (shadcn CLI); not needed to run the site
 └── package-lock.json
 ```
 
-> **Image Asset Note:** `index.html` and `style.css` currently load the six `.jpg` files from the **repository root** (e.g., `src="classroom.jpg"` and `url('hero.jpg')`), not from `assets/images/`. Update both root images or switch those paths to `assets/images/<file>.jpg` if you consolidate them later.
+> **Image Asset Note:** `index.html` and `style.css` load all six active `.jpg` campus images from `assets/images/` (duplicate copies previously stored at the repository root have been removed).
 
 ## Interactive Features (`script.js`)
 
@@ -50,7 +44,7 @@ Static single-page website for **Pragathi Public School** (Hongasandra, Bangalor
 
 1. **Colors & Typography:** Edit `:root` variables in `style.css` (`--navy`, `--navy-dark`, `--burgundy`, `--gold`, `--bg-main`, `--bg-alt`, `--text-dark`, `--text-body`, `--text-muted`, `--border-color`). Fonts (`Playfair Display` and `Source Sans 3`) load from Google Fonts in `index.html`.
 2. **Text & Contact Info:** Update school copy, admissions details, phone numbers (`tel:`), and email addresses (`mailto:`) directly in `index.html`.
-3. **Photos:** Replace the root-level `.jpg` files (`hero.jpg`, `assembly.jpg`, `classroom.jpg`, `computer-lab.jpg`, `cultural-event.jpg`, `sports.jpg`) keeping the same filenames, or update the references in `index.html` and `style.css`.
+3. **Photos:** Replace the `.jpg` files inside `assets/images/` (`hero.jpg`, `assembly.jpg`, `classroom.jpg`, `computer-lab.jpg`, `cultural-event.jpg`, `sports.jpg`) keeping the same filenames, or update the references in `index.html` and `style.css`.
 4. **Metadata:** Adjust `<title>` and `<meta name="description">` inside `index.html` for SEO.
 
 ## Running Locally

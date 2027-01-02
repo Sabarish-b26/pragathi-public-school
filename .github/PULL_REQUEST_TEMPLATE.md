@@ -4,7 +4,7 @@
 
 ## Checklist
 
-- [ ] Active campus `.jpg` paths match files at the repository root
+- [ ] Active campus `.jpg` paths reference `assets/images/`
 - [ ] Skip-link, `<main>` landmark, `type="button"`, and `aria-expanded` preserved
 - [ ] `prefers-reduced-motion` support preserved
 - [ ] Tested locally on desktop and mobile widths
